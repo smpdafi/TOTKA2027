@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Game Latihan TKA SD — SMP DAFI Sidoarjo</title>
+  <meta name="description" content="Latihan 10 soal Literasi Bahasa Indonesia dan Numerasi Matematika jenjang SD/MI dari SMP DAFI Sidoarjo." />
+  <link rel="icon" type="image/png" href="assets/logo-dafi.png" />
+  <link rel="apple-touch-icon" href="assets/logo-dafi.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/games.css?v=1" />
+</head>
+
+<body>
+  <!-- Header merah seragam dengan index.html -->
+  <header class="site-header">
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <a class="topbar-brand" href="index.html" aria-label="Kembali ke beranda">
+          <img src="assets/logo-dafi.png" alt="Logo DAFI Pesantren Al Quran Science" />
+        </a>
+        <div class="topbar-links">
+          <a href="index.html">&larr; Kembali ke Beranda</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="game-stage">
+    <div class="container">
+      <!-- ==================== 1. LAYAR MULAI ==================== -->
+      <section class="panel is-active" id="screenStart" aria-label="Mulai Game Latihan TKA SD">
+        <div class="start-card">
+          <p class="eyebrow">Latihan Interaktif</p>
+          <h1>Game TKA Jenjang&nbsp;SD</h1>
+          <p class="start-desc">
+            Jawab 10 soal pilihan ganda Literasi Bahasa Indonesia dan Numerasi Matematika untuk mengasah kesiapanmu menghadapi Try Out TKA SD.
+          </p>
+
+          <dl class="start-meta">
+            <div>
+              <dt>Jumlah Soal</dt>
+              <dd>10 Soal</dd>
+            </div>
+            <div>
+              <dt>Materi</dt>
+              <dd>B. Indonesia &amp; Matematika</dd>
+            </div>
+            <div>
+              <dt>Skor Maksimal</dt>
+              <dd>100 Poin</dd>
+            </div>
+          </dl>
+
+          <form class="start-form" id="startForm">
+            <label for="playerName">Nama Kamu <span class="opt">(opsional)</span></label>
+            <input type="text" id="playerName" maxlength="40" placeholder="Contoh: Rayyan / Aisyah" autocomplete="off" />
+
+            <div class="start-actions">
+              <button type="submit" class="btn-solid">MULAI MAIN</button>
+              <a class="btn-outline" href="index.html">KEMBALI</a>
+            </div>
+          </form>
+
+          <p class="best-score-note" id="bestScoreNote" hidden></p>
+        </div>
+      </section>
+
+      <!-- ==================== 2. LAYAR PERMAINAN ==================== -->
+      <section class="panel" id="screenQuiz" aria-label="Pertanyaan Kuis">
+        <div class="quiz-hud">
+          <div class="hud-item">
+            <small>Progres</small>
+            <strong id="hudProgress">1 / 10</strong>
+          </div>
+          <div class="hud-item">
+            <small>Skor</small>
+            <strong id="hudScore">0</strong>
+          </div>
+          <div class="hud-item">
+            <small>Beruntun</small>
+            <strong id="hudStreak">0x</strong>
+          </div>
+          <div class="hud-item">
+            <small>Waktu</small>
+            <strong id="hudTimer">00:00</strong>
+          </div>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <article class="quiz-card" id="quizCard">
+          <div class="quiz-card-top">
+            <span class="subject-tag" id="qSubject">Bahasa Indonesia</span>
+            <span class="q-number" id="qNumber">Soal 1</span>
+          </div>
+
+          <div class="stimulus-box" id="qStimulus" hidden></div>
+          <h2 class="question-text" id="qText"></h2>
+
+          <div class="options-grid" id="optionsGrid" role="group" aria-label="Pilihan jawaban"></div>
+
+          <div class="feedback-box" id="feedbackBox" hidden>
+            <strong id="feedbackTitle"></strong>
+            <p id="feedbackExplain"></p>
+          </div>
+
+          <div class="quiz-foot">
+            <span class="shortcut-hint">Tekan A/B/C/D untuk memilih &middot; Enter untuk lanjut</span>
+            <button type="button" class="btn-solid" id="btnNext" hidden>SOAL BERIKUTNYA &rarr;</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- ==================== 3. LAYAR HASIL ==================== -->
+      <section class="panel" id="screenResult" aria-label="Hasil Permainan">
+        <div class="result-card">
+          <div class="result-badge" id="resultBadge" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+              <circle cx="12" cy="8" r="6"></circle>
+              <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+            </svg>
+          </div>
+
+          <p class="eyebrow" id="resultGreeting">Selesai!</p>
+          <div class="result-score">
+            <span id="resScore">0</span><small>/ 100</small>
+          </div>
+          <p class="result-message" id="resMessage"></p>
+
+          <dl class="result-stats">
+            <div>
+              <dt>Benar</dt>
+              <dd id="resCorrect">0 / 10</dd>
+            </div>
+            <div>
+              <dt>B. Indonesia</dt>
+              <dd id="resIndo">0 / 5</dd>
+            </div>
+            <div>
+              <dt>Matematika</dt>
+              <dd id="resMath">0 / 5</dd>
+            </div>
+            <div>
+              <dt>Waktu</dt>
+              <dd id="resTime">00:00</dd>
+            </div>
+            <div>
+              <dt>Skor Terbaik</dt>
+              <dd id="resBest">0</dd>
+            </div>
+          </dl>
+
+          <div class="result-actions">
+            <button type="button" class="btn-solid" id="btnPlayAgain">MAIN LAGI</button>
+            <button type="button" class="btn-outline" id="btnToggleReview">LIHAT PEMBAHASAN</button>
+            <a class="btn-link" href="index.html">Kembali ke Beranda &rarr;</a>
+          </div>
+        </div>
+
+        <div class="review-wrap" id="reviewWrap" hidden>
+          <div class="review-head">
+            <h2>Pembahasan 10 Soal</h2>
+            <span class="accent-rule"></span>
+          </div>
+          <div id="reviewList"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2027 SMP DAFI Sidoarjo &mdash; National Online Try Out TKA SD</span>
+      <a href="index.html#kontak">Info Panitia</a>
+    </div>
+  </footer>
+
+  <script src="js/games.js?v=1"></script>
+</body>
+
+</html>
