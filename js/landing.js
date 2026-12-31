@@ -171,9 +171,56 @@
     start();
   }
 
+  function initCountdown() {
+    const wrap = $('#countdownWrap');
+    const grid = $('#countdownGrid');
+    const elDays = $('#cdDays');
+    const elHours = $('#cdHours');
+    const elMinutes = $('#cdMinutes');
+    const elSeconds = $('#cdSeconds');
+    if (!wrap || !grid || !elDays || !elHours || !elMinutes || !elSeconds) return;
+
+    const targetIso = EVENT.pembukaanPendaftaranIso || '2027-01-09T08:00:00+07:00';
+    const targetMs = new Date(targetIso).getTime();
+    if (Number.isNaN(targetMs)) return;
+
+    const pad = function (n) { return String(Math.max(0, n)).padStart(2, '0'); };
+    let timer = null;
+
+    function tick() {
+      const diff = targetMs - Date.now();
+      if (diff <= 0) {
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+        }
+        grid.outerHTML = '<div class="countdown-open">Pendaftaran telah dibuka.</div>';
+        const notice = $('#statusNotice');
+        if (notice && !EVENT.pendaftaranDibuka) {
+          notice.textContent = 'SMP DAFI Sidoarjo — Pendaftaran telah dibuka.';
+        }
+        return;
+      }
+      const totalSec = Math.floor(diff / 1000);
+      const days = Math.floor(totalSec / 86400);
+      const hours = Math.floor((totalSec % 86400) / 3600);
+      const minutes = Math.floor((totalSec % 3600) / 60);
+      const seconds = totalSec % 60;
+
+      elDays.textContent = pad(days);
+      elHours.textContent = pad(hours);
+      elMinutes.textContent = pad(minutes);
+      elSeconds.textContent = pad(seconds);
+    }
+
+    tick();
+    timer = setInterval(tick, 1000);
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     hydrate();
     initHeroSlider();
+    initCountdown();
     initVideo();
   });
 })();
