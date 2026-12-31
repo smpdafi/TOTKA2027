@@ -1,25 +1,23 @@
 /**
  * Konfigurasi Global Pendaftaran Tryout TKA SD — SMP DAFI
  * ----------------------------------------------------------------------------
- * Ubah informasi jadwal, biaya, rekening, nomor WhatsApp panitia, dan URL
- * Google Apps Script (GAS) Web App di file ini sebelum dipublikasikan.
+ * Mengacu pada flyer resmi National Online Try Out TKA SD.
  *
  * MODE OPERASI:
- * - Jika API_URL kosong (''), aplikasi berjalan dalam MODE DEMO LOKAL
- *   menggunakan localStorage (cocok untuk uji coba & pratinjau langsung).
- * - Jika API_URL diisi URL Web App GAS (/exec), aplikasi otomatis terhubung
- *   ke Google Sheets + Google Drive untuk penyimpanan produksi.
+ * - Jika API_URL kosong (''), form berjalan dalam MODE DEMO LOKAL (localStorage).
+ * - Jika API_URL diisi URL Web App GAS (/exec), otomatis terhubung ke
+ *   Google Sheets + Google Drive.
  */
 window.TOTKASD_CONFIG = {
   // Isi dengan URL Web App Google Apps Script (/exec) untuk mode produksi.
   API_URL: '',
 
-  // Identitas Event & Penyelenggara (mudah disesuaikan panitia)
+  // Identitas Event & Penyelenggara
   EVENT: {
-    // Set ke true jika pendaftaran sudah resmi dibuka (tombol pada landing page akan mengarah ke daftar.html)
+    // Ubah ke true saat pendaftaran resmi dibuka (tombol landing page akan mengarah ke daftar.html)
     pendaftaranDibuka: false,
-    namaPendek: 'Tryout TKA SD',
-    namaLengkap: 'Tryout Tes Kemampuan Akademik (TKA) Jenjang SD/MI',
+    namaPendek: 'Try Out TKA SD',
+    namaLengkap: 'National Online Try Out TKA SD',
     tahunLabel: '2027',
     penyelenggara: 'SMP DAFI',
     penyelenggaraLengkap: 'SMP Islam Terpadu Darul Fikri (DAFI Pesantren Alquran Science)',
@@ -27,49 +25,48 @@ window.TOTKASD_CONFIG = {
     telepon: '(031) 806 85 30',
     website: 'https://www.dafi.sch.id',
     websiteLabel: 'www.dafi.sch.id',
-    instagram: '@dafipesantren_official',
-    instagramUrl: 'https://www.instagram.com/dafipesantren_official/',
-    tanggalPelaksanaan: 'Akan segera diumumkan',
-    waktuPelaksanaan: '07.30 – 11.30 WIB (Tentatif)',
-    batasPendaftaran: 'Akan segera diumumkan',
-    materi: 'Literasi Bahasa Indonesia & Numerasi Matematika',
-    sasaran: 'Siswa/i SD/MI (utamanya Kelas 6)',
-    // Video YouTube pengenalan / cuplikan pada Landing Page
+    instagram: '@smpdafisidoarjo',
+    instagramUrl: 'https://www.instagram.com/smpdafisidoarjo/',
+    tanggalPelaksanaan: 'Selasa, 2 Februari 2027',
+    waktuPelaksanaan: 'Ujian Online Khusus',
+    batasPendaftaran: 'Sebelum 2 Februari 2027',
+    platform: 'Ujian Online Khusus',
+    materi: 'Bahasa Indonesia & Matematika',
+    sasaran: 'Kelas 4, 5, dan 6 SD/MI sederajat',
+    // Video YouTube pada Landing Page
     videoYoutubeId: 'LtKHXyF5h54',
     videoStartSec: 1,
     videoUrl: 'https://www.youtube.com/watch?v=LtKHXyF5h54&t=1s',
-    // Nomor WhatsApp panitia dalam format internasional tanpa '+' (628...)
-    waPanitia: '6287863423544',
-    waPanitiaDisplay: '0878-6342-3544',
-    namaPanitia: 'Panitia Tryout TKA SD SMP DAFI'
+    // Kontak resmi panitia (sesuai flyer)
+    waPanitia: '6285895068150',
+    waPanitiaDisplay: '0858 9506 8150',
+    namaPanitia: 'Panitia National Online Try Out TKA SD SMP DAFI',
+    kontakPanitia: [
+      { nama: 'Ustadzah Eka', wa: '6285895068150', display: '0858 9506 8150' },
+      { nama: 'Ustadzah Sofi', wa: '6287775542006', display: '0877 7554 2006' }
+    ]
   },
 
-  // Pengaturan Biaya & Rekening Transfer
+  // Pengaturan Biaya & Rekening Transfer (sesuai flyer)
   PEMBAYARAN: {
-    biayaMandiri: 25000,
-    biayaRombongan: 20000, // per siswa
-    minPesertaRombongan: 5, // ambang rekomendasi rombongan (validasi form mengizinkan >= 2 dengan catatan)
-    minSubmitRombongan: 2,
-    maxPesertaRombongan: 100,
-    bank: 'BSI (Bank Syariah Indonesia)',
-    noRekening: '7123456789',
-    atasNama: 'SMP DAFI Sidoarjo (Panitia TKA)',
-    catatan: 'Cantumkan keterangan "TKA SD - Nama Peserta / Nama Sekolah" pada berita transfer, lalu kirim bukti transfer ke WhatsApp panitia untuk mendapatkan Kode Konfirmasi.'
+    biayaMandiri: 10000,
+    biayaRombongan: 7500, // per siswa (khusus sekolah min. 5 murid)
+    minPesertaRombongan: 5,
+    minSubmitRombongan: 5,
+    maxPesertaRombongan: 200,
+    bank: 'Belum diumumkan',
+    noRekening: '-',
+    atasNama: 'Panitia Try Out TKA SD SMP DAFI',
+    catatan: 'Cantumkan keterangan "TO TKA SD - Nama Peserta / Nama Sekolah" pada berita transfer, lalu kirim bukti transfer ke WhatsApp panitia (Eka / Sofi) untuk mendapatkan Kode Konfirmasi.'
   },
 
-  // Pilihan Sesi & Lokasi Pelaksanaan
+  // Pilihan Sesi / Platform Pelaksanaan
   SESSIONS: [
     {
-      id: 'sarirogo-pagi',
-      label: 'Sesi 1 — Kampus Sarirogo',
-      detail: '07.30 – 11.30 WIB • Jl. Baitul Mustaqim, Sarirogo, Sidoarjo',
-      kuotaLabel: 'Utama'
-    },
-    {
-      id: 'anggaswangi-pagi',
-      label: 'Sesi 2 — Kampus Anggaswangi',
-      detail: '07.30 – 11.30 WIB • Kampus Anggaswangi, Sukodono, Sidoarjo',
-      kuotaLabel: 'Alternatif'
+      id: 'ujian-online',
+      label: 'Ujian Online Khusus',
+      detail: 'Selasa, 2 Februari 2027 • Daring, fleksibel dari mana saja',
+      kuotaLabel: 'Nasional'
     }
   ],
 
