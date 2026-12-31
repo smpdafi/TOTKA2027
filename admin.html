@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('totkasd_theme_v1') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { }
+    })();
+  </script>
+  <title>Panel Panitia — Tryout TKA SD SMP DAFI</title>
+  <link rel="icon" type="image/png" href="assets/logo-dafi.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Quicksand:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+
+<body>
+  <div class="bg-mesh" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <div class="brand-logo-wrap">
+          <img src="assets/logo-dafi.png" alt="Logo SMP DAFI" />
+        </div>
+        <div class="brand-text">
+          <strong>Panel <span class="accent">Panitia</span></strong>
+          <span>Tryout TKA SD • SMP DAFI</span>
+        </div>
+      </a>
+
+      <div class="topbar-actions">
+        <span class="mode-badge badge-warn" id="modeBadge">Mode Demo</span>
+        <a class="btn-panitia" href="index.html">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span class="label-desktop">Form Pendaftaran</span>
+        </a>
+        <button type="button" class="icon-btn" id="btnThemeToggle" title="Beralih Mode Gelap/Terang" aria-label="Beralih Mode Gelap/Terang">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path><path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path><path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btnLogout" hidden>Keluar</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- LOGIN VIEW -->
+  <section class="admin-login-wrap" id="loginView">
+    <div class="login-card">
+      <div class="login-logo">
+        <img src="assets/logo-dafi.png" alt="Logo SMP DAFI" />
+      </div>
+      <h1>Masuk Panel Panitia</h1>
+      <p>Kelola kode konfirmasi pembayaran, verifikasi peserta Mandiri &amp; Rombongan, serta surat rekomendasi sekolah.</p>
+
+      <form id="loginForm">
+        <div class="field" style="margin-bottom:14px;">
+          <label for="loginUser">Username</label>
+          <input type="text" class="input" id="loginUser" placeholder="admin" autocomplete="username" required />
+        </div>
+        <div class="field" style="margin-bottom:18px;">
+          <label for="loginPass">Password</label>
+          <input type="password" class="input" id="loginPass" placeholder="••••••••" autocomplete="current-password" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block btn-lg" id="btnLoginSubmit">Masuk</button>
+        <div class="alert alert-error" id="loginAlert" role="alert"></div>
+      </form>
+
+      <div class="login-hint" id="demoLoginHint" hidden>
+        <strong>Info Mode Demo Lokal:</strong><br />
+        Username: <code>admin</code> &nbsp;|&nbsp; Password: <code>dafitka2027</code><br />
+        <span style="color:var(--text-subtle);">Hint ini otomatis hilang saat <code>API_URL</code> GAS dikonfigurasi.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD VIEW -->
+  <main class="admin-main" id="dashboardView" hidden>
+    <div class="container">
+      <div class="admin-header">
+        <div>
+          <h1>Dashboard Panitia Tryout TKA SD</h1>
+          <p id="adminWelcome">Selamat datang di panel verifikasi SMP DAFI Sidoarjo.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary btn-sm" id="btnRefresh">Muat Ulang Data</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnExportCsv">Export CSV Peserta (Excel)</button>
+        </div>
+      </div>
+
+      <!-- KPI -->
+      <div class="kpi-grid">
+        <div class="kpi-card accent">
+          <div class="kpi-label">Total Siswa Terdaftar</div>
+          <div class="kpi-value" id="kpiTotalSiswa">0</div>
+          <div class="kpi-sub" id="kpiTotalPendapatan">Estimasi pemasukan Rp0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Jalur Mandiri</div>
+          <div class="kpi-value" id="kpiMandiri">0</div>
+          <div class="kpi-sub">Pendaftar perorangan</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Jalur Rombongan</div>
+          <div class="kpi-value" id="kpiRombonganSekolah">0</div>
+          <div class="kpi-sub" id="kpiRombonganSiswa">0 total siswa sekolah</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Kode Konfirmasi Aktif</div>
+          <div class="kpi-value" id="kpiKodeAktif">0</div>
+          <div class="kpi-sub" id="kpiKodeTerpakai">0 kode sudah terpakai</div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="admin-tabs" role="tablist">
+        <button type="button" class="admin-tab active" data-admin-tab="pendaftar">Data Pendaftar</button>
+        <button type="button" class="admin-tab" data-admin-tab="kode">Kelola Kode Konfirmasi</button>
+        <button type="button" class="admin-tab" data-admin-tab="pengaturan">Pengaturan &amp; Akun</button>
+      </div>
+
+      <!-- PANEL 1: DATA PENDAFTAR -->
+      <div class="admin-panel active" id="panelPendaftar">
+        <div class="panel-card">
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <input type="text" class="input" id="filterSearch" placeholder="Cari nama, sekolah, no. daftar, kode..." />
+              <select class="select" id="filterJenis">
+                <option value="ALL">Semua Jalur</option>
+                <option value="MANDIRI">Mandiri</option>
+                <option value="ROMBONGAN">Rombongan</option>
+              </select>
+              <select class="select" id="filterStatus">
+                <option value="ALL">Semua Status</option>
+                <option value="Terverifikasi">Terverifikasi</option>
+                <option value="Perlu Review">Perlu Review</option>
+                <option value="Dibatalkan">Dibatalkan</option>
+              </select>
+            </div>
+            <div style="font-size:12.5px;color:var(--text-subtle);font-weight:600;" id="regCountSummary">0 data</div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>No. Daftar</th>
+                  <th>Jalur</th>
+                  <th>Nama Peserta / Sekolah</th>
+                  <th>Jml Siswa</th>
+                  <th>Total Biaya</th>
+                  <th>Kode Konfirmasi</th>
+                  <th>Sesi</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="regTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 2: KELOLA KODE KONFIRMASI -->
+      <div class="admin-panel" id="panelKode">
+        <div class="panel-card">
+          <h2>Buat Kode Konfirmasi Baru</h2>
+          <p style="margin:-8px 0 16px;font-size:13px;color:var(--text-subtle);">
+            Setelah menerima bukti transfer di WhatsApp, terbitkan kode unik di sini lalu klik <strong>Salin Pesan WA</strong> untuk membalas peserta/sekolah.
+          </p>
+
+          <form id="createCodeForm">
+            <div class="code-gen-grid">
+              <div class="field">
+                <label for="cgJenis">Jalur Pendaftaran</label>
+                <select class="select" id="cgJenis">
+                  <option value="MANDIRI">Mandiri (1 siswa)</option>
+                  <option value="ROMBONGAN">Rombongan Sekolah (kolektif)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="cgMaxPeserta">Maks. Jumlah Siswa</label>
+                <input type="number" class="input font-mono" id="cgMaxPeserta" min="1" max="200" value="1" readonly />
+              </div>
+
+              <div class="field">
+                <label for="cgNominal">Nominal Diterima (Rp)</label>
+                <input type="number" class="input font-mono" id="cgNominal" min="0" step="1000" value="25000" />
+              </div>
+
+              <div class="field">
+                <label for="cgPengirim">Nama Pengirim / Sekolah</label>
+                <input type="text" class="input" id="cgPengirim" placeholder="Contoh: SDIT Al-Hikmah" />
+              </div>
+
+              <div class="field">
+                <label for="cgKodeCustom">Kode Kustom <span class="opt">(kosong = otomatis)</span></label>
+                <input type="text" class="input input-mono" id="cgKodeCustom" placeholder="Otomatis DAFI-M-XXXXXX" />
+              </div>
+
+              <div class="field">
+                <label for="cgCatatan">Catatan Bukti Transfer <span class="opt">(opsional)</span></label>
+                <input type="text" class="input" id="cgCatatan" placeholder="Ref transfer BSI tgl ..." />
+              </div>
+            </div>
+
+            <div style="display:flex;justify-content:flex-end;margin-top:16px;gap:10px;align-items:center;">
+              <button type="submit" class="btn btn-primary" id="btnCreateCode">+ Terbitkan Kode Konfirmasi</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel-card">
+          <div class="toolbar">
+            <h2 style="margin:0;">Daftar Kode Konfirmasi</h2>
+            <div class="toolbar-left" style="justify-content:flex-end;">
+              <select class="select" id="filterCodeStatus">
+                <option value="ALL">Semua Status</option>
+                <option value="Aktif">Aktif</option>
+                <option value="Terpakai">Terpakai</option>
+                <option value="Nonaktif">Nonaktif</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Kode Konfirmasi</th>
+                  <th>Jalur &amp; Kuota</th>
+                  <th>Pengirim / Sekolah</th>
+                  <th>Nominal</th>
+                  <th>Pemakaian</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="codeTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 3: PENGATURAN -->
+      <div class="admin-panel" id="panelPengaturan">
+        <div class="panel-card">
+          <h2>Status Koneksi Backend</h2>
+          <p id="backendStatusText" style="font-size:13.5px;color:var(--text-muted);margin:0 0 12px;"></p>
+          <p style="font-size:13px;color:var(--text-subtle);margin:0;">
+            Untuk mengubah jadwal, biaya, rekening bank, sesi, nomor WhatsApp panitia, atau menghubungkan ke Google Sheets &amp; Google Drive, edit file <code>js/config.js</code> dan ikuti panduan di <code>DEPLOYMENT.md</code>.
+          </p>
+        </div>
+
+        <div class="panel-card">
+          <h2>Ganti Password Panitia</h2>
+          <form id="changePassForm" style="max-width:420px;">
+            <div class="field" style="margin-bottom:12px;">
+              <label for="oldPass">Password Lama</label>
+              <input type="password" class="input" id="oldPass" required />
+            </div>
+            <div class="field" style="margin-bottom:14px;">
+              <label for="newPass">Password Baru (min. 6 karakter)</label>
+              <input type="password" class="input" id="newPass" minlength="6" required />
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">Simpan Password Baru</button>
+          </form>
+        </div>
+
+        <div class="panel-card" id="demoResetCard" hidden>
+          <h2>Reset Data Demo</h2>
+          <p style="font-size:13px;color:var(--text-subtle);margin:0 0 12px;">
+            Kembalikan data lokal ke kondisi contoh awal (kode demo aktif kembali &amp; data uji coba dibersihkan).
+          </p>
+          <button type="button" class="btn btn-danger-soft btn-sm" id="btnResetDemo">Reset Data Demo Lokal</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL: DETAIL PENDAFTAR -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="modal modal-lg">
+      <div class="modal-head">
+        <h3 id="detailModalTitle">Detail Pendaftaran</h3>
+        <button type="button" class="icon-btn" data-close-modal="detailModal" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-body" id="detailModalBody"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary" data-close-modal="detailModal">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: KODE BERHASIL DIBUAT -->
+  <div class="modal-backdrop" id="codeCreatedModal" role="dialog" aria-modal="true" aria-labelledby="codeCreatedTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="codeCreatedTitle">Kode Konfirmasi Diterbitkan</h3>
+        <button type="button" class="icon-btn" data-close-modal="codeCreatedModal" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-body" id="codeCreatedBody"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-wa" id="btnCopyWaCreated">Salin Pesan Balasan WA</button>
+        <button type="button" class="btn btn-primary" data-close-modal="codeCreatedModal">Selesai</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+
+</html>

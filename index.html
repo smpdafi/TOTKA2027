@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('totkasd_theme_v1') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { }
+    })();
+  </script>
+  <title>Tryout TKA Jenjang SD — SMP DAFI Sidoarjo (Segera Dibuka)</title>
+  <meta name="description" content="Tryout Tes Kemampuan Akademik (TKA) Jenjang SD/MI yang diselenggarakan oleh SMP DAFI Sidoarjo. Pendaftaran akan segera dibuka untuk jalur Mandiri dan Rombongan Sekolah." />
+  <link rel="icon" type="image/png" href="assets/logo-dafi.png" />
+  <link rel="apple-touch-icon" href="assets/logo-dafi.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Quicksand:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/landing.css" />
+</head>
+
+<body>
+  <div class="lp-bg" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="lp-header">
+    <div class="lp-header-inner">
+      <a class="brand" href="#beranda">
+        <div class="brand-mark">
+          <img src="assets/logo-dafi.png" alt="Logo SMP DAFI" />
+        </div>
+        <div class="brand-copy">
+          <strong>Tryout <span>TKA SD</span></strong>
+          <small>SMP DAFI • Pesantren Alquran Science</small>
+        </div>
+      </a>
+
+      <nav class="lp-nav" aria-label="Navigasi Utama">
+        <a class="active" href="#beranda">Beranda</a>
+        <a href="#tentang">Tentang</a>
+        <a href="#jalur">Jalur Daftar</a>
+        <a href="#video">Video</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+
+      <div class="lp-header-actions">
+        <a class="btn btn-wa btn-sm btn-header-cta" href="#" data-wa-link target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+          Hubungi Panitia
+        </a>
+
+        <button type="button" class="icon-btn" id="btnThemeToggle" title="Beralih Mode Gelap/Terang" aria-label="Beralih Mode Gelap/Terang">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path><path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path><path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn menu-btn" id="btnMenuToggle" aria-label="Buka menu navigasi" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-drawer" id="mobileDrawer" aria-label="Navigasi Mobile">
+    <a href="#beranda">Beranda</a>
+    <a href="#tentang">Tentang Program</a>
+    <a href="#jalur">Jalur Pendaftaran</a>
+    <a href="#video">Video SMP DAFI</a>
+    <a href="#kontak">Kontak Panitia</a>
+  </nav>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero" id="beranda">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="status-pill">
+              <span class="pulse-dot"></span>
+              <span id="heroStatusText">Pendaftaran Akan Segera Dibuka</span>
+            </div>
+
+            <h1 class="hero-title">
+              Tryout <span class="accent">TKA Jenjang SD</span> Bersama SMP DAFI
+            </h1>
+
+            <p class="hero-desc">
+              Ajang latihan <strong>Tes Kemampuan Akademik (Literasi &amp; Numerasi)</strong> yang dirancang hangat dan terarah bagi siswa SD/MI untuk membangun rasa percaya diri, bersama <strong>SMP Islam Terpadu Darul Fikri Sidoarjo</strong>.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#jalur">
+                Lihat Info Pendaftaran
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+              <a class="btn btn-outline" href="#video">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                Tonton Video
+              </a>
+            </div>
+
+            <div class="hero-stats">
+              <div class="hero-stat">
+                <small>Status</small>
+                <strong>Segera Dibuka</strong>
+              </div>
+              <div class="hero-stat">
+                <small>Sasaran Peserta</small>
+                <strong data-cfg="sasaran">Siswa/i SD/MI</strong>
+              </div>
+              <div class="hero-stat">
+                <small>Jadwal Pelaksanaan</small>
+                <strong data-cfg="tanggalPelaksanaan">Segera diumumkan</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Foto utama dari pengguna -->
+          <div class="hero-visual">
+            <figure class="photo-frame" style="margin:0;">
+              <div class="photo-badge-top">
+                <span class="dot"></span>
+                <span>SMP DAFI • Sidoarjo</span>
+              </div>
+              <img src="assets/hero-dafi.jpg" alt="Guru SMP DAFI mendampingi siswi belajar menggunakan laptop di kelas" />
+              <figcaption class="photo-caption">
+                <strong>Belajar Terarah &amp; Berbasis Teknologi</strong>
+                <span>Pengalaman tryout yang nyaman bersama pendampingan guru SMP DAFI</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANNOUNCEMENT BANNER: PENDAFTARAN SEGERA DIBUKA -->
+    <section class="announce-wrap" aria-label="Pengumuman Pembukaan Pendaftaran">
+      <div class="container">
+        <div class="announce-card">
+          <div class="announce-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </div>
+
+          <div class="announce-copy">
+            <h2>Pendaftaran Akan Segera Dibuka</h2>
+            <p>
+              Saat ini panitia sedang mematangkan jadwal pelaksanaan, ketentuan biaya, dan kuota peserta. Informasi pembukaan pendaftaran resmi akan diumumkan melalui halaman ini, WhatsApp panitia, dan Instagram <strong>@dafipesantren_official</strong>.
+            </p>
+          </div>
+
+          <div class="announce-actions">
+            <a class="btn btn-white btn-sm" href="#" data-wa-link target="_blank" rel="noopener noreferrer">
+              Tanya via WhatsApp
+            </a>
+            <a class="btn btn-glass btn-sm" href="#" data-ig-link target="_blank" rel="noopener noreferrer">
+              Pantau Instagram
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TENTANG PROGRAM -->
+    <section class="section" id="tentang">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Mengapa Mengikuti Tryout Ini</div>
+          <h2 class="section-title">Melatih Kesiapan Akademik dengan Pengalaman Nyata</h2>
+          <p class="section-desc">Dirancang agar siswa SD/MI terbiasa menghadapi soal penalaran dalam suasana yang menyenangkan dan suportif.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+              </svg>
+            </div>
+            <h3>Literasi &amp; Numerasi</h3>
+            <p>Latihan soal Tes Kemampuan Akademik jenjang SD/MI yang mengasah pemahaman bacaan dan logika berhitung.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+            </div>
+            <h3>Suasana Ujian Modern</h3>
+            <p>Lingkungan belajar yang rapi, nyaman, dan tertib sehingga ananda fokus serta percaya diri selama tryout.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 3v18h18"></path>
+                <path d="m19 9-5 5-4-4-3 3"></path>
+              </svg>
+            </div>
+            <h3>Pemetaan Hasil Belajar</h3>
+            <p>Membantu orang tua dan guru melihat capaian siswa secara lebih terukur sebagai bahan pendampingan belajar.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="6"></circle>
+                <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+              </svg>
+            </div>
+            <h3>Sertifikat &amp; Apresiasi</h3>
+            <p>Memberikan motivasi berprestasi melalui sertifikat keikutsertaan dan penghargaan bagi peserta terbaik.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- JALUR PENDAFTARAN YANG DISIAPKAN -->
+    <section class="section" id="jalur">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Jalur Pendaftaran</div>
+          <h2 class="section-title">Siapkan Berkas Sejak Dini</h2>
+          <p class="section-desc">Ketika pendaftaran resmi dibuka, SMP DAFI menyediakan dua jalur pendaftaran yang mudah diakses secara online.</p>
+        </div>
+
+        <div class="tracks-grid">
+          <article class="track-card">
+            <div class="track-card-top">
+              <div class="track-icon-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+              </div>
+              <span class="chip-soon">Segera Dibuka</span>
+            </div>
+
+            <h3>Daftar Mandiri</h3>
+            <p>Cocok untuk orang tua atau wali murid yang ingin mendaftarkan ananda secara perorangan.</p>
+
+            <ul class="check-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Pengisian biodata singkat peserta dan kontak WhatsApp wali.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Verifikasi pembayaran menggunakan <strong>Kode Konfirmasi</strong> dari panitia.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Kartu bukti pendaftaran digital langsung dapat dicetak.</span>
+              </li>
+            </ul>
+
+            <button type="button" class="btn btn-disabled btn-sm" data-track-btn="mandiri">
+              Formulir Segera Dibuka
+            </button>
+          </article>
+
+          <article class="track-card featured">
+            <div class="track-card-top">
+              <div class="track-icon-box amber">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </div>
+              <span class="chip-soon">Segera Dibuka</span>
+            </div>
+
+            <h3>Daftar Rombongan Sekolah</h3>
+            <p>Khusus SD/MI yang mengikutsertakan siswa secara kolektif melalui guru pendamping atau koordinator.</p>
+
+            <ul class="check-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Input daftar peserta sekaligus (manual atau impor CSV/Excel).</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Dilengkapi fitur unggah <strong>Surat Rekomendasi Sekolah</strong> (PDF/JPG/PNG).</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Verifikasi kolektif dengan satu <strong>Kode Konfirmasi</strong> sesuai jumlah peserta.</span>
+              </li>
+            </ul>
+
+            <button type="button" class="btn btn-disabled btn-sm" data-track-btn="rombongan">
+              Formulir Segera Dibuka
+            </button>
+          </article>
+        </div>
+
+        <div class="confirm-note">
+          <div class="confirm-note-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="m9 12 2 2 4-4"></path>
+            </svg>
+          </div>
+          <p>
+            <strong>Mekanisme Verifikasi Pembayaran:</strong> Saat pendaftaran telah dibuka, peserta atau koordinator sekolah melakukan pembayaran ke rekening resmi panitia, mengirimkan bukti pembayaran melalui WhatsApp, lalu memasukkan <strong>Kode Konfirmasi</strong> dari panitia pada formulir pendaftaran.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDEO YOUTUBE -->
+    <section class="section" id="video">
+      <div class="container">
+        <div class="video-section-card">
+          <div class="video-copy">
+            <div class="eyebrow">Video Pilihan</div>
+            <h2>Kenali Lebih Dekat SMP DAFI</h2>
+            <p>
+              Simak cuplikan video berikut sambil menantikan pembukaan pendaftaran resmi Tryout TKA Jenjang SD. Rasakan semangat belajar dan lingkungan positif yang kami bangun di SMP Islam Terpadu Darul Fikri Sidoarjo.
+            </p>
+            <a class="btn btn-outline" href="https://www.youtube.com/watch?v=LtKHXyF5h54&t=1s" data-yt-link target="_blank" rel="noopener noreferrer">
+              Tonton Langsung di YouTube
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+            </a>
+            <div class="video-meta-note">Klik tombol putar pada layar video untuk menonton.</div>
+          </div>
+
+          <div class="video-player-box" id="videoPlayerBox">
+            <button type="button" class="video-facade" id="ytFacade" aria-label="Putar video YouTube SMP DAFI">
+              <img id="ytThumb" src="https://i.ytimg.com/vi/LtKHXyF5h54/maxresdefault.jpg" alt="Thumbnail video YouTube SMP DAFI" loading="lazy" />
+              <span class="play-btn" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                </svg>
+              </span>
+              <span class="video-facade-label">YouTube • Klik untuk memutar</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER / KONTAK -->
+  <footer class="lp-footer" id="kontak">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="margin-bottom:12px;">
+            <div class="brand-mark">
+              <img src="assets/logo-dafi.png" alt="Logo SMP DAFI" />
+            </div>
+            <div class="brand-copy">
+              <strong>SMP <span>DAFI</span> Sidoarjo</strong>
+              <small>DAFI Pesantren Alquran Science</small>
+            </div>
+          </div>
+          <p data-cfg="penyelenggaraLengkap">SMP Islam Terpadu Darul Fikri (DAFI Pesantren Alquran Science)</p>
+          <p data-cfg="alamat">Jl. Baitul Mustaqim, RT.14/RW.03, Sarirogo, Sidoarjo</p>
+        </div>
+
+        <div>
+          <h4>Kontak Resmi Panitia</h4>
+          <ul>
+            <li>WhatsApp: <a href="#" data-wa-link target="_blank" rel="noopener noreferrer" data-cfg="waPanitiaDisplay">0878-6342-3544</a></li>
+            <li>Telepon: <span data-cfg="telepon">(031) 806 85 30</span></li>
+            <li>Instagram: <a href="#" data-ig-link target="_blank" rel="noopener noreferrer" data-cfg="instagram">@dafipesantren_official</a></li>
+            <li>Website: <a href="https://www.dafi.sch.id" id="footerWebLink" target="_blank" rel="noopener noreferrer" data-cfg="websiteLabel">www.dafi.sch.id</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Navigasi Cepat</h4>
+          <ul>
+            <li><a href="#beranda">Beranda</a></li>
+            <li><a href="#tentang">Tentang Program</a></li>
+            <li><a href="#jalur">Jalur Pendaftaran</a></li>
+            <li><a href="#video">Video YouTube</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span data-cfg="tahunLabel">2027</span> SMP DAFI Sidoarjo — Panitia Tryout TKA Jenjang SD.</span>
+        <a class="panitia-link" href="admin.html">Akses Panitia</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="lpToast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/landing.js"></script>
+</body>
+
+</html>
