@@ -170,26 +170,50 @@ button {
   text-wrap: balance;
 }
 
-.hero-cta {
+.hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.hero-cta,
+.hero-cta-outline {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 300px;
-  padding: 15px 34px;
+  min-width: 240px;
+  padding: 15px 30px;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-radius: 0;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.hero-cta {
   background: var(--dafi-red);
   color: #ffffff;
-  font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  border: 0;
-  border-radius: 0;
-  transition: background-color 0.16s ease;
+  border: 3px solid var(--dafi-red);
 }
 
 .hero-cta:hover {
   background: var(--dafi-red-dark);
+  border-color: var(--dafi-red-dark);
+}
+
+.hero-cta-outline {
+  background: transparent;
+  color: var(--ink-strong);
+  border: 3px solid var(--dafi-red);
+}
+
+.hero-cta-outline:hover {
+  background: var(--dafi-red);
+  color: #ffffff;
 }
 
 .gallery-band {
@@ -779,12 +803,17 @@ button {
   .hero-dots {
     bottom: 14px;
   }
-  .hero-cta {
+  .hero-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .hero-cta,
+  .hero-cta-outline {
     min-width: 0;
     width: 100%;
     max-width: 340px;
-    font-size: 14.5px;
-    letter-spacing: 2.5px;
+    font-size: 13.5px;
+    letter-spacing: 0.12em;
     padding: 14px 20px;
   }
   .statement-band {
