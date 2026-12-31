@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" href="assets/logo-dafi.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto+Slab:wght@400;500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/landing.css" />
 </head>
 
@@ -32,25 +32,48 @@
   </header>
 
   <main>
-    <!-- Hero Full-Width + Kartu Putih Tumpang Tindih -->
+    <!-- Hero Judul + Countdown -->
     <section class="hero" id="beranda">
-      <div class="hero-media" id="heroSlider" aria-label="Galeri kegiatan SMP DAFI">
-        <img class="hero-slide is-active" src="assets/hero-dafi.jpg" alt="Guru SMP DAFI mendampingi siswi belajar menggunakan laptop di kelas" style="object-position: center 16%;" />
+      <div class="container hero-inner">
+        <h1>National Online<br />Try Out TKA&nbsp;SD</h1>
+        <p class="hero-sub" id="statusNotice">SMP DAFI Sidoarjo &mdash; Pendaftaran akan segera dibuka.</p>
+
+        <div class="countdown-wrap" id="countdownWrap" aria-label="Hitung mundur pembukaan pendaftaran">
+          <div class="countdown-grid" id="countdownGrid" role="timer" aria-live="off">
+            <div class="cd-box">
+              <span class="cd-num" id="cdDays">00</span>
+              <span class="cd-unit">Hari</span>
+            </div>
+            <div class="cd-box">
+              <span class="cd-num" id="cdHours">00</span>
+              <span class="cd-unit">Jam</span>
+            </div>
+            <div class="cd-box">
+              <span class="cd-num" id="cdMinutes">00</span>
+              <span class="cd-unit">Menit</span>
+            </div>
+            <div class="cd-box">
+              <span class="cd-num" id="cdSeconds">00</span>
+              <span class="cd-unit">Detik</span>
+            </div>
+          </div>
+        </div>
+
+        <a class="hero-cta" href="#kontak" id="heroPrimaryBtn">
+          HUBUNGI PANITIA
+        </a>
+      </div>
+    </section>
+
+    <!-- Slideshow Foto (di bawah countdown, tampil penuh tanpa tertutup kartu) -->
+    <section class="gallery-band" aria-label="Galeri kegiatan SMP DAFI">
+      <div class="hero-media" id="heroSlider">
+        <img class="hero-slide is-active" src="assets/hero-dafi.jpg" alt="Guru SMP DAFI mendampingi siswi belajar menggunakan laptop di kelas" style="object-position: center 20%;" />
         <img class="hero-slide" src="assets/hero-quran.jpg" alt="Santri SMP DAFI membaca Al-Qur'an bersama ustadz" style="object-position: center top;" loading="eager" />
         <div class="hero-dots" role="tablist" aria-label="Pilih foto">
           <button type="button" class="hero-dot is-active" data-slide="0" aria-label="Foto 1" aria-selected="true"></button>
           <button type="button" class="hero-dot" data-slide="1" aria-label="Foto 2" aria-selected="false"></button>
         </div>
-      </div>
-
-      <div class="container hero-card-wrap">
-        <div class="hero-card">
-          <h1>National Online<br />Try Out TKA&nbsp;SD</h1>
-          <p id="statusNotice">SMP DAFI Sidoarjo &mdash; Pendaftaran akan segera dibuka.</p>
-        </div>
-        <a class="hero-cta" href="#kontak" id="heroPrimaryBtn">
-          HUBUNGI PANITIA
-        </a>
       </div>
     </section>
 
