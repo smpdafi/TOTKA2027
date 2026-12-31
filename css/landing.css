@@ -167,6 +167,7 @@ button {
   font-size: clamp(15px, 1.5vw, 17.5px);
   font-weight: 500;
   color: var(--ink-muted);
+  text-wrap: balance;
 }
 
 .hero-cta {
