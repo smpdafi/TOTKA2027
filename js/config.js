@@ -28,7 +28,7 @@ window.TOTKASD_CONFIG = {
     instagram: '@smpdafisidoarjo',
     instagramUrl: 'https://www.instagram.com/smpdafisidoarjo/',
     tanggalPelaksanaan: 'Selasa, 2 Februari 2027',
-    pembukaanPendaftaranIso: '2027-01-09T08:00:00+07:00',
+    pembukaanPendaftaranIso: '2027-01-04T08:00:00+07:00',
     waktuPelaksanaan: 'Ujian Online Khusus',
     batasPendaftaran: 'Sebelum 2 Februari 2027',
     platform: 'Ujian Online Khusus',

@@ -180,11 +180,11 @@
     const elSeconds = $('#cdSeconds');
     if (!wrap || !grid || !elDays || !elHours || !elMinutes || !elSeconds) return;
 
-    const targetIso = EVENT.pembukaanPendaftaranIso || '2027-01-09T08:00:00+07:00';
+    const targetIso = EVENT.pembukaanPendaftaranIso || '2027-01-04T08:00:00+07:00';
     let targetMs = new Date(targetIso).getTime();
     if (Number.isNaN(targetMs)) {
-      // Fallback universal: 9 Januari 2027 pukul 08.00 WIB = 01.00 UTC
-      targetMs = Date.UTC(2027, 0, 9, 1, 0, 0);
+      // Fallback universal: 4 Januari 2027 pukul 08.00 WIB = 01.00 UTC
+      targetMs = Date.UTC(2027, 0, 4, 1, 0, 0);
     }
 
     const pad = function (n) { return String(Math.max(0, n)).padStart(2, '0'); };
