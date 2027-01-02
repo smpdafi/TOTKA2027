@@ -280,11 +280,11 @@ button {
 }
 
 /* ==========================================================================
-   Statement Band (#f5f5f5) & Countdown Grid
+   Detail Kompetisi Band (#ffffff) & Countdown Grid
    ========================================================================== */
 .statement-band {
-  background: var(--bg-page);
-  padding: 58px 0 64px;
+  background: var(--bg-white);
+  padding: 60px 0 64px;
   text-align: center;
 }
 
@@ -528,11 +528,11 @@ button {
 }
 
 /* ==========================================================================
-   Video Band (#ffffff ala heading Artikel & Berita)
+   Video Band (#f5f5f5)
    ========================================================================== */
 .video-band {
-  background: var(--bg-white);
-  padding: 68px 0 76px;
+  background: var(--bg-page);
+  padding: 56px 0 62px;
 }
 
 .center-head {
