@@ -4,14 +4,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Game Latihan TKA SD — SMP DAFI Sidoarjo</title>
-  <meta name="description" content="Latihan 10 soal Literasi Bahasa Indonesia dan Numerasi Matematika jenjang SD/MI dari SMP DAFI Sidoarjo." />
+  <title>Latihan Soal TKA SD — SMP DAFI Sidoarjo</title>
+  <meta name="description" content="Latihan 10 soal orisinal berformat TKA SD (Pilihan Ganda, PG Kompleks pilih banyak, dan Benar/Salah) Bahasa Indonesia &amp; Matematika." />
   <link rel="icon" type="image/png" href="assets/logo-dafi.png" />
   <link rel="apple-touch-icon" href="assets/logo-dafi.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/games.css?v=1" />
+  <link rel="stylesheet" href="css/games.css?v=4" />
 </head>
 
 <body>
@@ -32,12 +32,12 @@
   <main class="game-stage">
     <div class="container">
       <!-- ==================== 1. LAYAR MULAI ==================== -->
-      <section class="panel is-active" id="screenStart" aria-label="Mulai Game Latihan TKA SD">
+      <section class="panel is-active" id="screenStart" aria-label="Mulai Latihan Soal TKA SD">
         <div class="start-card">
-          <p class="eyebrow">Latihan Interaktif</p>
-          <h1>Game TKA Jenjang&nbsp;SD</h1>
+          <p class="eyebrow">Simulasi Latihan</p>
+          <h1>Latihan Soal TKA&nbsp;SD</h1>
           <p class="start-desc">
-            Jawab 10 soal pilihan ganda Literasi Bahasa Indonesia dan Numerasi Matematika untuk mengasah kesiapanmu menghadapi Try Out TKA SD.
+            10 soal orisinal yang mengikuti format TKA SD: <strong>Pilihan Ganda</strong>, <strong>PG Kompleks (Pilih Banyak)</strong>, dan <strong>Benar / Salah</strong>.
           </p>
 
           <dl class="start-meta">
@@ -50,8 +50,8 @@
               <dd>B. Indonesia &amp; Matematika</dd>
             </div>
             <div>
-              <dt>Skor Maksimal</dt>
-              <dd>100 Poin</dd>
+              <dt>Format Soal</dt>
+              <dd>PG, MCMA &amp; Kategori</dd>
             </div>
           </dl>
 
@@ -60,17 +60,18 @@
             <input type="text" id="playerName" maxlength="40" placeholder="Contoh: Rayyan / Aisyah" autocomplete="off" />
 
             <div class="start-actions">
-              <button type="submit" class="btn-solid">MULAI MAIN</button>
+              <button type="submit" class="btn-solid">MULAI MENGERJAKAN</button>
               <a class="btn-outline" href="index.html">KEMBALI</a>
             </div>
           </form>
 
           <p class="best-score-note" id="bestScoreNote" hidden></p>
+          <p class="disclaimer-note">Soal disusun secara orisinal mengacu pada kerangka asesmen TKA SD (bukan naskah ujian resmi).</p>
         </div>
       </section>
 
       <!-- ==================== 2. LAYAR PERMAINAN ==================== -->
-      <section class="panel" id="screenQuiz" aria-label="Pertanyaan Kuis">
+      <section class="panel" id="screenQuiz" aria-label="Pertanyaan Latihan">
         <div class="quiz-hud">
           <div class="hud-item">
             <small>Progres</small>
@@ -96,14 +97,18 @@
 
         <article class="quiz-card" id="quizCard">
           <div class="quiz-card-top">
-            <span class="subject-tag" id="qSubject">Bahasa Indonesia</span>
+            <div class="tag-group">
+              <span class="subject-tag" id="qSubject">Bahasa Indonesia</span>
+              <span class="format-tag" id="qFormat">Pilihan Ganda</span>
+            </div>
             <span class="q-number" id="qNumber">Soal 1</span>
           </div>
 
           <div class="stimulus-box" id="qStimulus" hidden></div>
+          <div class="chart-box" id="qChart" hidden></div>
           <h2 class="question-text" id="qText"></h2>
 
-          <div class="options-grid" id="optionsGrid" role="group" aria-label="Pilihan jawaban"></div>
+          <div class="answer-area" id="answerArea"></div>
 
           <div class="feedback-box" id="feedbackBox" hidden>
             <strong id="feedbackTitle"></strong>
@@ -111,16 +116,19 @@
           </div>
 
           <div class="quiz-foot">
-            <span class="shortcut-hint">Tekan A/B/C/D untuk memilih &middot; Enter untuk lanjut</span>
-            <button type="button" class="btn-solid" id="btnNext" hidden>SOAL BERIKUTNYA &rarr;</button>
+            <span class="shortcut-hint" id="shortcutHint">Tekan A/B/C/D untuk memilih &middot; Enter untuk lanjut</span>
+            <div class="quiz-foot-actions">
+              <button type="button" class="btn-solid" id="btnCheck" hidden disabled>CEK JAWABAN</button>
+              <button type="button" class="btn-solid" id="btnNext" hidden>SOAL BERIKUTNYA &rarr;</button>
+            </div>
           </div>
         </article>
       </section>
 
       <!-- ==================== 3. LAYAR HASIL ==================== -->
-      <section class="panel" id="screenResult" aria-label="Hasil Permainan">
+      <section class="panel" id="screenResult" aria-label="Hasil Latihan">
         <div class="result-card">
-          <div class="result-badge" id="resultBadge" aria-hidden="true">
+          <div class="result-badge" aria-hidden="true">
             <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
               <circle cx="12" cy="8" r="6"></circle>
               <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
@@ -176,12 +184,12 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>&copy; 2027 SMP DAFI Sidoarjo &mdash; National Online Try Out TKA SD</span>
+      <span>&copy; 2027 SMP DAFI Sidoarjo &mdash; National Online Try Out TKA&nbsp;SD</span>
       <a href="index.html#kontak">Info Panitia</a>
     </div>
   </footer>
 
-  <script src="js/games.js?v=1"></script>
+  <script src="js/games.js?v=4"></script>
 </body>
 
 </html>
